@@ -1,0 +1,12 @@
+<?php
+
+use Illuminate\Support\Facades\Broadcast;
+
+Broadcast::channel('App.Models.User.{id}', function ($user, $id) {
+    return (int) $user->id === (int) $id;
+});
+
+// Canale privato per la dashboard admin statistiche
+Broadcast::channel('admin.stats', function ($user) {
+    return $user->role === 'admin';
+});
